@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎸 Armonía Music Store — Panel de Análisis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-brand">
+      <span class="logo">🎸</span>
+      <div>
+        <h1 class="brand-name">Armonía Music Store</h1>
+        <p class="brand-sub">Panel de Análisis · Arrays Avanzados ES2023 · Semana 5</p>
+      </div>
+    </div>
+    <button id="btn-theme" class="btn-icon">🌙</button>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. ESTADÍSTICAS GENERALES (reduce) -->
+    <section class="card">
+      <h2 class="section-title">📊 Estadísticas Generales <span class="badge-method">reduce()</span></h2>
+      <div class="stats-grid" id="stats-grid"></div>
+    </section>
+
+    <!-- 2. TOP INSTRUMENTOS (flatMap + toSorted) -->
+    <section class="card">
+      <h2 class="section-title">🏆 Top Instrumentos por Valor Neto
+        <span class="badge-method">flatMap()</span>
+        <span class="badge-method">toSorted()</span>
+      </h2>
+      <div id="top-table"></div>
+    </section>
+
+    <!-- 3. ESTADÍSTICAS POR SUCURSAL (flatMap + reduce) -->
+    <section class="card">
+      <h2 class="section-title">🏪 Revenue por Sucursal
+        <span class="badge-method">flatMap()</span>
+        <span class="badge-method">reduce()</span>
+      </h2>
+      <div class="stats-grid" id="branch-grid"></div>
+    </section>
+
+    <!-- 4. TENDENCIA MENSUAL (Array.from + flatMap + reduce) -->
+    <section class="card">
+      <h2 class="section-title">📈 Tendencia Mensual de Ventas
+        <span class="badge-method">Array.from()</span>
+        <span class="badge-method">flatMap()</span>
+        <span class="badge-method">toSorted()</span>
+      </h2>
+      <div id="trend-chart"></div>
+    </section>
+
+    <!-- 5. findLast / findLastIndex ES2023 -->
+    <section class="card">
+      <h2 class="section-title">🔍 Búsqueda desde el Final
+        <span class="badge-method badge-es2023">findLast() ES2023</span>
+        <span class="badge-method badge-es2023">findLastIndex() ES2023</span>
+      </h2>
+      <div id="findlast-section"></div>
+    </section>
+
+    <!-- 6. with() + toReversed() ES2023 -->
+    <section class="card">
+      <h2 class="section-title">🔒 Operaciones Inmutables
+        <span class="badge-method badge-es2023">with() ES2023</span>
+        <span class="badge-method badge-es2023">toReversed() ES2023</span>
+      </h2>
+      <div id="immutable-section"></div>
+    </section>
+
+    <!-- 7. PIPELINE COMPLEJO -->
+    <section class="card">
+      <h2 class="section-title">⛓ Pipeline de Datos
+        <span class="badge-method">filter()</span>
+        <span class="badge-method">flatMap()</span>
+        <span class="badge-method">toSorted()</span>
+      </h2>
+      <div id="pipeline-section"></div>
+    </section>
+
+    <!-- 8. Array.from() demos -->
+    <section class="card">
+      <h2 class="section-title">🏗 Array.from()
+        <span class="badge-method">Array.from()</span>
+        <span class="badge-method">new Set()</span>
+      </h2>
+      <div id="arrayfrom-section"></div>
+    </section>
+
+    <!-- 9. FILTRO POR FECHA (filter + toSorted) -->
+    <section class="card">
+      <h2 class="section-title">📅 Filtrar por Rango de Fechas
+        <span class="badge-method">filter()</span>
+        <span class="badge-method badge-es2023">toSorted() ES2023</span>
+      </h2>
+      <div class="date-filter-row">
+        <label>Desde: <input type="date" id="date-start" value="2025-01-01" /></label>
+        <label>Hasta: <input type="date" id="date-end"   value="2025-06-30" /></label>
+        <button id="btn-date-filter" class="btn btn-primary">🔍 Filtrar</button>
+      </div>
+      <div id="date-filter-result" style="margin-top:1rem"></div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

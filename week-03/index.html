@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎸 Armonía Music Store — Sistema POO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-brand">
+      <span class="logo">🎸</span>
+      <div>
+        <h1 class="brand-name">Armonía Music Store</h1>
+        <p class="brand-sub">Sistema de Gestión · POO ES2023 · v<span id="sys-version"></span></p>
+      </div>
+    </div>
+    <div class="header-stats" id="header-stats">
+      <div class="hstat"><span id="hs-instruments">0</span><small>Instrumentos</small></div>
+      <div class="hstat"><span id="hs-customers">0</span><small>Clientes</small></div>
+      <div class="hstat"><span id="hs-sales">0</span><small>Ventas</small></div>
+    </div>
+    <button id="btn-theme" class="btn-icon">🌙</button>
+  </header>
+
+  <!-- TABS DE NAVEGACIÓN -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="instruments">🎸 Instrumentos</button>
+    <button class="tab-btn" data-tab="customers">👥 Clientes</button>
+    <button class="tab-btn" data-tab="sales">🛒 Ventas</button>
+    <button class="tab-btn" data-tab="stats">📊 Estadísticas</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- ===================== TAB: INSTRUMENTOS ===================== -->
+    <section class="tab-panel active" id="tab-instruments">
+
+      <!-- Formulario instrumento -->
+      <div class="card" id="form-instrument-card">
+        <div class="form-header">
+          <h2 class="section-title" id="form-inst-title">➕ Agregar Instrumento</h2>
+          <button id="btn-cancel-inst" class="btn btn-ghost hidden">✕ Cancelar</button>
+        </div>
+        <form id="form-instrument" class="form-grid">
+          <div class="form-group">
+            <label>Nombre *</label>
+            <input type="text" id="fi-name" placeholder="ej: Guitarra Fender Stratocaster" required />
+          </div>
+          <div class="form-group">
+            <label>Tipo / Categoría *</label>
+            <select id="fi-type" required>
+              <option value="">Seleccionar...</option>
+              <option value="StringInstrument">🎸 Cuerdas</option>
+              <option value="KeyboardInstrument">🎹 Teclados</option>
+              <option value="PercussionInstrument">🥁 Percusión</option>
+              <option value="WindInstrument">🎷 Vientos</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Marca *</label>
+            <input type="text" id="fi-brand" placeholder="ej: Fender, Yamaha..." required />
+          </div>
+          <div class="form-group">
+            <label>Precio (COP) *</label>
+            <input type="number" id="fi-price" placeholder="ej: 3500000" min="0" required />
+          </div>
+          <div class="form-group">
+            <label>Stock *</label>
+            <input type="number" id="fi-stock" placeholder="ej: 5" min="0" required />
+          </div>
+          <div class="form-group">
+            <label>Nivel</label>
+            <select id="fi-level">
+              <option value="beginner">🟢 Principiante</option>
+              <option value="intermediate">🟡 Intermedio</option>
+              <option value="professional">🔴 Profesional</option>
+            </select>
+          </div>
+          <div class="form-group form-group--full">
+            <label>Descripción</label>
+            <input type="text" id="fi-description" placeholder="Descripción del instrumento..." />
+          </div>
+          <!-- Campos específicos por tipo (se muestran dinámicamente) -->
+          <div class="form-group hidden" id="field-strings">
+            <label>Número de cuerdas</label>
+            <input type="number" id="fi-strings" placeholder="ej: 6" min="1" max="12" />
+          </div>
+          <div class="form-group hidden" id="field-keys">
+            <label>Número de teclas</label>
+            <input type="number" id="fi-keys" placeholder="ej: 88" min="25" max="88" />
+          </div>
+          <div class="form-group hidden" id="field-pieces">
+            <label>Piezas en el set</label>
+            <input type="number" id="fi-pieces" placeholder="ej: 5" min="1" />
+          </div>
+          <div class="form-group hidden" id="field-material">
+            <label>Material (viento)</label>
+            <input type="text" id="fi-material" placeholder="ej: Latón, Madera..." />
+          </div>
+          <input type="hidden" id="fi-id" />
+          <div class="form-group form-group--full form-actions">
+            <button type="submit" class="btn btn-primary">💾 Guardar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filtros instrumentos -->
+      <div class="card card-filters">
+        <div class="filters-row">
+          <input type="text" id="search-inst" class="search-input" placeholder="🔍 Buscar instrumento..." />
+          <div class="filter-group">
+            <label>Tipo:</label>
+            <select id="filter-inst-type" class="select-filter">
+              <option value="all">Todos</option>
+              <option value="StringInstrument">🎸 Cuerdas</option>
+              <option value="KeyboardInstrument">🎹 Teclados</option>
+              <option value="PercussionInstrument">🥁 Percusión</option>
+              <option value="WindInstrument">🎷 Vientos</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Estado:</label>
+            <select id="filter-inst-status" class="select-filter">
+              <option value="all">Todos</option>
+              <option value="active">En stock</option>
+              <option value="inactive">Agotado</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista instrumentos -->
+      <div class="card">
+        <h3 class="section-title">🎵 Catálogo <span class="count-badge" id="inst-count">0</span></h3>
+        <div id="list-instruments" class="items-list"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB: CLIENTES ===================== -->
+    <section class="tab-panel hidden" id="tab-customers">
+      <div class="card">
+        <div class="form-header">
+          <h2 class="section-title">➕ Registrar Cliente</h2>
+          <button id="btn-cancel-cust" class="btn btn-ghost hidden">✕ Cancelar</button>
+        </div>
+        <form id="form-customer" class="form-grid">
+          <div class="form-group">
+            <label>Nombre completo *</label>
+            <input type="text" id="fc-name" placeholder="ej: Juan García" required />
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" id="fc-email" placeholder="ej: juan@email.com" required />
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="text" id="fc-phone" placeholder="ej: 3001234567" />
+          </div>
+          <div class="form-group">
+            <label>Tipo de cliente</label>
+            <select id="fc-role">
+              <option value="Customer">👤 Cliente Regular</option>
+              <option value="StoreManager">🔑 Administrador</option>
+            </select>
+          </div>
+          <input type="hidden" id="fc-id" />
+          <div class="form-group form-group--full form-actions">
+            <button type="submit" class="btn btn-primary">💾 Registrar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">👥 Clientes Registrados <span class="count-badge" id="cust-count">0</span></h3>
+        <div id="list-customers" class="items-list"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB: VENTAS ===================== -->
+    <section class="tab-panel hidden" id="tab-sales">
+      <div class="card">
+        <h2 class="section-title">🛒 Registrar Venta</h2>
+        <form id="form-sale" class="form-grid">
+          <div class="form-group">
+            <label>Instrumento *</label>
+            <select id="fs-instrument" required>
+              <option value="">Seleccionar instrumento...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Cliente *</label>
+            <select id="fs-customer" required>
+              <option value="">Seleccionar cliente...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Cantidad *</label>
+            <input type="number" id="fs-quantity" value="1" min="1" required />
+          </div>
+          <div class="form-group">
+            <label>Descuento (%)</label>
+            <input type="number" id="fs-discount" value="0" min="0" max="100" />
+          </div>
+          <div class="form-group form-group--full form-actions">
+            <button type="submit" class="btn btn-primary">✅ Registrar Venta</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">📋 Historial de Ventas <span class="count-badge" id="sales-count">0</span></h3>
+        <div id="list-sales" class="items-list"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB: ESTADÍSTICAS ===================== -->
+    <section class="tab-panel hidden" id="tab-stats">
+      <div class="card">
+        <h3 class="section-title">📊 Estadísticas del Sistema</h3>
+        <div id="stats-container"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal de detalles -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

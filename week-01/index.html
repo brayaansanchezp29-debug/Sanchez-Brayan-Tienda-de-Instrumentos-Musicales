@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎸 Armonía Music Store — Ficha de Información</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="logo-mark">♩</div>
+      <div>
+        <h1 class="brand-name">Armonía Music Store</h1>
+        <p class="brand-tagline">E-Commerce & Retail · Instrumentos Musicales</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btn-theme" class="btn-icon" title="Cambiar tema">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- FICHA PRINCIPAL -->
+    <section class="card card-main">
+      <div class="card-badge" id="store-code"></div>
+      <div class="card-hero">
+        <div class="store-logo">🎸</div>
+        <div class="store-info">
+          <h2 class="store-name" id="store-name"></h2>
+          <p class="store-description" id="store-description"></p>
+          <div class="store-meta" id="store-meta"></div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button id="btn-copy" class="btn btn-primary">📋 Copiar Información</button>
+        <button id="btn-toggle" class="btn btn-secondary">👁 Mostrar más</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN OCULTABLE -->
+    <section class="card card-details hidden" id="section-details">
+      <h3 class="section-title">📦 Catálogo de Instrumentos</h3>
+      <div class="instruments-grid" id="instruments-grid"></div>
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+    <section class="card card-stats">
+      <h3 class="section-title">📊 Estadísticas de la Tienda</h3>
+      <div class="stats-grid" id="stats-grid"></div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section class="card card-categories">
+      <h3 class="section-title">🎵 Categorías Disponibles</h3>
+      <div class="categories-list" id="categories-list"></div>
+    </section>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

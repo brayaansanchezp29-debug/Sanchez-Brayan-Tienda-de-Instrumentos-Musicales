@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎸 Armonía Music Store — Sistema Modular</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-brand">
+      <span class="logo">🎸</span>
+      <div>
+        <h1 class="brand-name">Armonía Music Store</h1>
+        <p class="brand-sub">Sistema Modular ES2023 · Semana 4</p>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="hstat"><span id="hs-total">0</span><small>Instrumentos</small></div>
+      <div class="hstat"><span id="hs-active">0</span><small>En stock</small></div>
+      <div class="hstat"><span id="hs-value">—</span><small>Valor</small></div>
+    </div>
+    <div class="header-actions">
+      <button id="btn-reports"      class="btn btn-secondary">📊 Reporte</button>
+      <button id="btn-export-csv"   class="btn btn-secondary">⬇️ CSV</button>
+      <button id="btn-copy-summary" class="btn btn-secondary">📋 Copiar</button>
+      <button id="btn-theme"        class="btn-icon">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- FORMULARIO -->
+    <section class="card">
+      <div class="form-header">
+        <h2 class="section-title" id="form-title">➕ Agregar Instrumento</h2>
+        <button id="btn-cancel-edit" class="btn btn-ghost hidden">✕ Cancelar</button>
+      </div>
+      <form id="instrument-form" class="form-grid">
+        <div class="form-group">
+          <label>Nombre *</label>
+          <input type="text" id="fi-name" placeholder="ej: Guitarra Fender Stratocaster" required />
+        </div>
+        <div class="form-group">
+          <label>Categoría *</label>
+          <select id="fi-category" required>
+            <option value="">Seleccionar...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Marca</label>
+          <input type="text" id="fi-brand" placeholder="ej: Fender, Yamaha..." />
+        </div>
+        <div class="form-group">
+          <label>Precio (COP) *</label>
+          <input type="number" id="fi-price" placeholder="ej: 3500000" min="0" required />
+        </div>
+        <div class="form-group">
+          <label>Stock *</label>
+          <input type="number" id="fi-stock" placeholder="ej: 5" min="0" required />
+        </div>
+        <div class="form-group">
+          <label>Demanda</label>
+          <select id="fi-demand">
+            <option value="high">🔴 Alta</option>
+            <option value="medium" selected>🟡 Media</option>
+            <option value="low">🟢 Baja</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nivel</label>
+          <select id="fi-skillLevel">
+            <option value="beginner">Principiante</option>
+            <option value="intermediate">Intermedio</option>
+            <option value="professional">Profesional</option>
+          </select>
+        </div>
+        <div class="form-group form-group--full">
+          <label>Descripción</label>
+          <input type="text" id="fi-description" placeholder="Descripción del instrumento..." />
+        </div>
+        <div class="form-group form-group--full form-actions">
+          <button type="submit" class="btn btn-primary" id="btn-submit">💾 Guardar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- FILTROS -->
+    <section class="card card-filters">
+      <div class="filters-row">
+        <input type="text" id="search-input" class="search-input" placeholder="🔍 Buscar instrumento..." />
+        <select id="filter-category" class="select-filter">
+          <option value="all">Todas las categorías</option>
+        </select>
+        <select id="filter-status" class="select-filter">
+          <option value="all">Todos los estados</option>
+          <option value="active">✅ En stock</option>
+          <option value="inactive">❌ Agotados</option>
+        </select>
+        <select id="filter-demand" class="select-filter">
+          <option value="all">Toda la demanda</option>
+          <option value="high">🔴 Alta</option>
+          <option value="medium">🟡 Media</option>
+          <option value="low">🟢 Baja</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- LISTA -->
+    <section class="card">
+      <h3 class="section-title">
+        🎵 Inventario
+        <span class="count-badge" id="items-count">0 instrumentos</span>
+        <span id="loader" class="loader hidden">⏳</span>
+      </h3>
+      <div id="list-container" class="items-list"></div>
+    </section>
+
+    <!-- SECCIÓN DE REPORTE (oculta hasta dynamic import) -->
+    <section id="report-section" class="card hidden"></section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- type="module" obligatorio para ES2023 modules -->
+  <script type="module" src="main.js"></script>
+</body>
+</html>

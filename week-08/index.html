@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎸 Armonía Music Store — Paginación con Generadores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-brand">
+      <span class="logo">🎸</span>
+      <div>
+        <h1 class="brand-name">Armonía Music Store</h1>
+        <p class="brand-sub">Catálogo Paginado · Generadores ES2023 · Semana 8</p>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="hstat"><span id="hs-total">—</span><small>Instrumentos</small></div>
+      <div class="hstat"><span id="hs-instock">—</span><small>En stock</small></div>
+      <div class="hstat"><span id="hs-avgprice">—</span><small>Precio prom.</small></div>
+    </div>
+    <button id="btn-theme" class="btn-icon" aria-label="Cambiar tema">🌙</button>
+  </header>
+
+  <main class="container">
+
+    <!-- PANEL DE CONTROLES -->
+    <section class="card card-controls">
+      <div class="controls-row">
+
+        <!-- Búsqueda -->
+        <div class="control-group">
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="🔍 Buscar instrumento, marca o código..."
+            aria-label="Buscar en el catálogo"
+          />
+        </div>
+
+        <!-- Filtro categoría -->
+        <div class="control-group">
+          <select id="filter-category" class="select-filter" aria-label="Filtrar por categoría">
+            <option value="all">Todas las categorías</option>
+            <option value="cuerdas">🎸 Cuerdas</option>
+            <option value="teclados">🎹 Teclados</option>
+            <option value="percusion">🥁 Percusión</option>
+            <option value="vientos">🎷 Vientos</option>
+            <option value="accesorios">🎵 Accesorios</option>
+          </select>
+        </div>
+
+        <!-- Filtro nivel -->
+        <div class="control-group">
+          <select id="filter-level" class="select-filter" aria-label="Filtrar por nivel">
+            <option value="all">Todos los niveles</option>
+            <option value="beginner">Principiante</option>
+            <option value="intermediate">Intermedio</option>
+            <option value="professional">Profesional</option>
+          </select>
+        </div>
+
+        <!-- Items por página -->
+        <div class="control-group">
+          <select id="items-per-page" class="select-filter" aria-label="Items por página">
+            <option value="4">4 por página</option>
+            <option value="8" selected>8 por página</option>
+            <option value="12">12 por página</option>
+            <option value="16">16 por página</option>
+            <option value="24">24 por página</option>
+          </select>
+        </div>
+
+        <!-- Solo en stock -->
+        <div class="control-group control-check">
+          <label class="check-label">
+            <input type="checkbox" id="filter-stock" />
+            Solo en stock
+          </label>
+        </div>
+
+        <!-- Limpiar filtros -->
+        <button id="btn-clear-filters" class="btn btn-ghost" aria-label="Limpiar filtros">
+          🔄 Limpiar
+        </button>
+
+      </div>
+    </section>
+
+    <!-- INDICADOR DE PÁGINA -->
+    <div class="page-indicator">
+      <span id="page-info" class="page-info-text"></span>
+      <div class="goto-group">
+        <label for="goto-input" class="goto-label">Ir a página:</label>
+        <input
+          type="number"
+          id="goto-input"
+          class="goto-input"
+          min="1"
+          placeholder="N°"
+          aria-label="Ir a página específica"
+        />
+      </div>
+    </div>
+
+    <!-- CATÁLOGO (grid de tarjetas) -->
+    <div id="catalog-list" class="catalog-grid" aria-live="polite"></div>
+
+    <!-- BARRA DE PAGINACIÓN -->
+    <nav class="pagination-nav" aria-label="Paginación del catálogo">
+      <button id="btn-prev" class="btn btn-nav" disabled aria-label="Página anterior">
+        ← Anterior
+      </button>
+      <div id="page-buttons" class="page-buttons" role="group" aria-label="Páginas"></div>
+      <button id="btn-next" class="btn btn-nav" aria-label="Página siguiente">
+        Siguiente →
+      </button>
+    </nav>
+
+    <!-- SECCIÓN DE DEMOSTRACIÓN DE GENERADORES -->
+    <section class="card card-demo">
+      <h2 class="section-title">
+        🔧 Generadores en Acción
+        <span class="badge-gen">function*</span>
+        <span class="badge-gen">yield</span>
+        <span class="badge-gen">yield*</span>
+        <span class="badge-gen">Symbol.iterator</span>
+      </h2>
+      <div class="demo-grid">
+        <div class="demo-card">
+          <h4><code>function* instrumentGenerator(80)</code></h4>
+          <p>Generador principal que produce 80 instrumentos <strong>bajo demanda</strong>. Cada <code>yield</code> pausa la ejecución hasta que se pide el siguiente valor.</p>
+          <span class="demo-badge">Lazy evaluation ✅</span>
+        </div>
+        <div class="demo-card">
+          <h4><code>function* take(iterator, n)</code></h4>
+          <p>Toma solo los primeros <code>n</code> elementos de cualquier iterador. Usa <code>iterator.next()</code> y <code>yield value</code>.</p>
+          <span class="demo-badge">Usado en currentPage() ✅</span>
+        </div>
+        <div class="demo-card">
+          <h4><code>function* skip(iterator, n)</code></h4>
+          <p>Salta <code>n</code> elementos y luego entrega el resto con <code>yield*</code> (delegación de generadores).</p>
+          <span class="demo-badge">yield* delegación ✅</span>
+        </div>
+        <div class="demo-card">
+          <h4><code>function* filterGen(iterable, fn)</code></h4>
+          <p>Filtra un iterable usando un predicado. Usa <code>for...of</code> sobre el iterable y <code>yield</code> solo si cumple la condición.</p>
+          <span class="demo-badge">for...of + yield ✅</span>
+        </div>
+        <div class="demo-card">
+          <h4><code>*currentPage()</code> en Paginator</h4>
+          <p>Método generador de la clase que combina <code>skip()</code> + <code>take()</code> para producir exactamente los items de la página actual.</p>
+          <span class="demo-badge">Generador de clase ✅</span>
+        </div>
+        <div class="demo-card">
+          <h4><code>[Symbol.iterator]()</code> en Paginator</h4>
+          <p>Implementación del protocolo iterable. Permite usar Paginator directamente en <code>for...of</code>, spread <code>[...paginator]</code> y destructuring.</p>
+          <span class="demo-badge">Iterable personalizado ✅</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

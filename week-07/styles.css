@@ -1,0 +1,116 @@
+/* Armonía Music Store — Semana 7: Sets & Maps */
+:root[data-theme="dark"]{--bg:#0b0c14;--card:#13141f;--card2:#1a1b2e;--border:#252638;--accent:#f0522d;--accent-s:rgba(240,82,45,.12);--txt:#f0eee8;--txt2:#9996b0;--muted:#5c5a72;--green:#4ade80;--green-s:rgba(74,222,128,.13);--red:#f87171;--red-s:rgba(248,113,113,.13);--yellow:#fbbf24;--yellow-s:rgba(251,191,36,.13);--blue:#60a5fa;--blue-s:rgba(96,165,250,.13);--purple:#c084fc;--purple-s:rgba(192,132,252,.13);--shadow:0 4px 24px rgba(0,0,0,.4)}
+:root[data-theme="light"]{--bg:#f4f2ed;--card:#fff;--card2:#faf8f5;--border:#e2ddd5;--accent:#d94020;--accent-s:rgba(217,64,32,.08);--txt:#1a1814;--txt2:#6b6660;--muted:#aaa7a0;--green:#16a34a;--green-s:rgba(22,163,74,.09);--red:#dc2626;--red-s:rgba(220,38,38,.09);--yellow:#b45309;--yellow-s:rgba(180,83,9,.09);--blue:#2563eb;--blue-s:rgba(37,99,235,.09);--purple:#7c3aed;--purple-s:rgba(124,58,237,.09);--shadow:0 4px 16px rgba(0,0,0,.08)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;transition:background .3s,color .3s}
+.header{display:flex;align-items:center;gap:1rem;padding:1rem 2rem;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:var(--shadow);flex-wrap:wrap}
+.header-brand{display:flex;align-items:center;gap:.8rem;flex:1}
+.logo{font-size:2rem}
+.brand-name{font-family:"Syne",sans-serif;font-size:1.2rem;font-weight:800}
+.brand-sub{font-size:.7rem;color:var(--muted)}
+.header-count{font-size:.75rem;color:var(--txt2);background:var(--card2);border:1px solid var(--border);padding:.3rem .8rem;border-radius:20px}
+.btn-icon{background:var(--accent-s);border:1px solid var(--border);border-radius:8px;padding:.45rem .7rem;font-size:1.1rem;cursor:pointer;transition:background .2s}
+.btn-icon:hover{background:var(--border)}
+.container{max-width:1100px;margin:0 auto;padding:1.5rem;display:flex;flex-direction:column;gap:1.2rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:background .3s}
+.section-title{font-family:"Syne",sans-serif;font-size:1rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.section-note{font-size:.78rem;color:var(--txt2);margin-bottom:.8rem}
+
+/* Badges de estructuras */
+.badge-struct{font-family:monospace;font-size:.64rem;background:var(--blue-s);color:var(--blue);border:1px solid var(--blue);padding:.1rem .45rem;border-radius:20px}
+.badge-weak{background:var(--purple-s);color:var(--purple);border-color:var(--purple)}
+.badge-sym{background:var(--yellow-s);color:var(--yellow);border-color:var(--yellow)}
+.hint-weak{font-size:.65rem;color:var(--muted);font-family:"DM Sans",sans-serif;font-style:italic}
+
+/* Formulario */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.form-group{display:flex;flex-direction:column;gap:.3rem}
+.form-group--full{grid-column:1/-1}
+.form-group label{font-size:.76rem;color:var(--txt2);font-weight:500}
+.form-group label small{color:var(--muted);font-weight:400}
+.form-group input,.form-group select{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:.52rem .9rem;color:var(--txt);font-family:"DM Sans",sans-serif;font-size:.88rem;transition:border-color .2s;width:100%}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--accent)}
+.form-actions{display:flex;justify-content:flex-end}
+.btn{padding:.52rem 1.1rem;border-radius:8px;font-family:"DM Sans",sans-serif;font-size:.87rem;font-weight:500;cursor:pointer;border:none;transition:all .18s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{opacity:.85;transform:translateY(-1px)}
+.btn-secondary{background:var(--card2);border:1px solid var(--border);color:var(--txt)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:.32rem .55rem;font-size:.78rem;border-radius:6px;background:var(--card2);border:1px solid var(--border)}
+.btn-sm:hover{border-color:var(--accent)}
+
+/* Lista de instrumentos */
+.items-list{display:flex;flex-direction:column;gap:.65rem}
+.item-card{display:flex;align-items:center;gap:1rem;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:.9rem 1.1rem;transition:border-color .2s}
+.item-card:hover{border-color:var(--accent)}
+.item-inactive{opacity:.5}
+.item-display{border-left:3px solid var(--purple)!important}
+.item-card-left{flex-shrink:0;position:relative}
+.item-emoji{font-size:1.9rem}
+.display-dot{position:absolute;bottom:0;right:-2px;color:var(--purple);font-size:.65rem}
+.item-card-body{flex:1;min-width:0}
+.item-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:.7rem;margin-bottom:.3rem;flex-wrap:wrap}
+.item-name{font-family:"Syne",sans-serif;font-size:.92rem;font-weight:700}
+.item-badges{display:flex;gap:.35rem;flex-wrap:wrap}
+.badge{font-size:.66rem;padding:.12rem .5rem;border-radius:20px;font-weight:500;white-space:nowrap}
+.badge-cat{background:var(--accent-s);color:var(--accent)}
+.badge-active{background:var(--green-s);color:var(--green)}
+.badge-inactive{background:var(--red-s);color:var(--red)}
+.badge-display{background:var(--purple-s);color:var(--purple)}
+.badge-cache{background:var(--yellow-s);color:var(--yellow)}
+.badge-fresh{background:var(--green-s);color:var(--green)}
+.badge-premium{background:var(--purple-s);color:var(--purple)}
+.badge-mid{background:var(--yellow-s);color:var(--yellow)}
+.badge-eco{background:var(--green-s);color:var(--green)}
+.badge-range{background:var(--card);border:1px solid var(--border);color:var(--txt2)}
+.item-meta{display:flex;gap:.9rem;font-size:.74rem;color:var(--muted);flex-wrap:wrap}
+.item-card-actions{display:flex;flex-direction:column;gap:.3rem;flex-shrink:0}
+.empty-state{text-align:center;padding:2rem;color:var(--muted)}
+
+/* Map de categorías */
+.cat-map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem}
+.cat-map-card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:.9rem}
+.cat-map-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;font-weight:600;font-size:.88rem}
+.count-badge{font-size:.65rem;background:var(--blue-s);color:var(--blue);border:1px solid var(--blue);padding:.1rem .4rem;border-radius:10px;font-family:monospace}
+.cat-map-items{display:flex;flex-wrap:wrap;gap:.35rem}
+
+/* Operaciones de Sets */
+.set-ops-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.8rem}
+.set-op-card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:.9rem}
+.set-op-card h4{font-family:"Syne",sans-serif;font-size:.82rem;font-weight:700;margin-bottom:.5rem}
+.set-op-card small{font-size:.65rem;color:var(--muted);display:block;margin-top:.3rem;font-family:monospace}
+.op-union{border-left:3px solid var(--blue)}
+.op-intersection{border-left:3px solid var(--green)}
+.op-diff{border-left:3px solid var(--accent)}
+.op-diff2{border-left:3px solid var(--yellow)}
+.op-only{border-left:3px solid var(--purple)}
+.op-all{border-left:3px solid var(--muted)}
+.set-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.3rem}
+.stag{font-size:.7rem;background:var(--card);border:1px solid var(--border);padding:.12rem .5rem;border-radius:20px;color:var(--txt2)}
+.stag-out{opacity:.45;text-decoration:line-through}
+
+/* WeakSet estado */
+.display-state{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ds-col h4{font-family:"Syne",sans-serif;font-size:.88rem;font-weight:700;margin-bottom:.6rem;color:var(--txt2)}
+.ds-item{font-size:.8rem;padding:.3rem .6rem;border-radius:6px;margin-bottom:.3rem}
+.ds-active{background:var(--purple-s);color:var(--txt);border-left:3px solid var(--purple)}
+.ds-inactive{background:var(--card2);color:var(--muted);border-left:3px solid var(--border)}
+
+/* Tabla caché */
+.data-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.data-table th,.data-table td{padding:.42rem .7rem;text-align:left;border-bottom:1px solid var(--border)}
+.data-table th{color:var(--muted);font-weight:500;font-size:.7rem;background:var(--card2)}
+
+/* Log de operaciones */
+.operation-log{display:flex;flex-direction:column;gap:.35rem;max-height:260px;overflow-y:auto}
+.log-entry{display:flex;gap:.7rem;align-items:center;font-size:.78rem;padding:.3rem .6rem;border-radius:6px;background:var(--card2)}
+.log-time{color:var(--muted);white-space:nowrap;font-family:monospace;font-size:.7rem}
+.log-type{font-family:monospace;font-size:.68rem;padding:.1rem .4rem;border-radius:10px;white-space:nowrap;background:var(--blue-s);color:var(--blue)}
+.log-add .log-type{background:var(--green-s);color:var(--green)}
+.log-remove .log-type{background:var(--red-s);color:var(--red)}
+.log-display .log-type{background:var(--purple-s);color:var(--purple)}
+.log-cache .log-type{background:var(--yellow-s);color:var(--yellow)}
+
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--card);border:1px solid var(--accent);color:var(--txt);padding:.75rem 1.5rem;border-radius:10px;font-size:.88rem;font-weight:500;opacity:0;transition:all .3s;z-index:999;white-space:nowrap;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:700px){.form-grid{grid-template-columns:1fr}.display-state{grid-template-columns:1fr}.set-ops-grid{grid-template-columns:1fr}}

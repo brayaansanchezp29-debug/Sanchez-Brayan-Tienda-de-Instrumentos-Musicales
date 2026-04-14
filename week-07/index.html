@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎸 Armonía Music Store — Sets & Maps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-brand">
+      <span class="logo">🎸</span>
+      <div>
+        <h1 class="brand-name">Armonía Music Store</h1>
+        <p class="brand-sub">Sistema de Gestión · Sets & Maps ES2023 · Semana 7</p>
+      </div>
+    </div>
+    <p class="header-count" id="inv-count"></p>
+    <button id="btn-theme" class="btn-icon">🌙</button>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. FORMULARIO (Map + Set) -->
+    <section class="card">
+      <h2 class="section-title">
+        ➕ Registrar Instrumento
+        <span class="badge-struct">Map.set()</span>
+        <span class="badge-struct">Set.add()</span>
+      </h2>
+      <form id="add-form" class="form-grid">
+        <div class="form-group">
+          <label>Código * <small>(ej: GTR-010)</small></label>
+          <input type="text" id="f-id" placeholder="GTR-010" maxlength="10" required />
+        </div>
+        <div class="form-group">
+          <label>Nombre *</label>
+          <input type="text" id="f-name" placeholder="Guitarra Fender..." required />
+        </div>
+        <div class="form-group">
+          <label>Categoría *</label>
+          <select id="f-cat" required>
+            <option value="">Seleccionar...</option>
+            <option value="cuerdas">🎸 Cuerdas</option>
+            <option value="teclados">🎹 Teclados</option>
+            <option value="percusion">🥁 Percusión</option>
+            <option value="vientos">🎷 Vientos</option>
+            <option value="accesorios">🎵 Accesorios</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Marca *</label>
+          <input type="text" id="f-brand" placeholder="Fender, Yamaha..." required />
+        </div>
+        <div class="form-group">
+          <label>Precio (COP) *</label>
+          <input type="number" id="f-price" placeholder="3500000" min="1000" required />
+        </div>
+        <div class="form-group">
+          <label>Stock</label>
+          <input type="number" id="f-stock" placeholder="0" min="0" value="0" />
+        </div>
+        <div class="form-group form-group--full form-actions">
+          <button type="submit" class="btn btn-primary">💾 Guardar en Map</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 2. INVENTARIO (Map) -->
+    <section class="card">
+      <h2 class="section-title">
+        📦 Inventario
+        <span class="badge-struct">Map</span>
+        <span class="badge-struct">WeakSet — Vitrina</span>
+        <span class="badge-struct">WeakMap — Caché</span>
+      </h2>
+      <div id="inventory-list" class="items-list"></div>
+    </section>
+
+    <!-- 3. MAP DE CATEGORÍAS (Map + Set) -->
+    <section class="card">
+      <h2 class="section-title">
+        🗂 Map de Categorías
+        <span class="badge-struct">Map&lt;string, Set&lt;Instrument&gt;&gt;</span>
+        <span class="badge-struct">Object.fromEntries()</span>
+      </h2>
+      <div id="category-map-container" class="cat-map-grid"></div>
+    </section>
+
+    <!-- 4. OPERACIONES DE SETS -->
+    <section class="card">
+      <h2 class="section-title">
+        ⊔ ∩ ∖ Operaciones de Sets
+        <span class="badge-struct">union()</span>
+        <span class="badge-struct">intersection()</span>
+        <span class="badge-struct">difference()</span>
+      </h2>
+      <div id="set-ops-container"></div>
+    </section>
+
+    <!-- 5. WEAKSET — Estado vitrina -->
+    <section class="card">
+      <h2 class="section-title">
+        🖼 Estado de Vitrina
+        <span class="badge-struct badge-weak">WeakSet</span>
+        <small class="hint-weak">Referencias débiles — no iterable</small>
+      </h2>
+      <p class="section-note">Usa el botón 🖼/⬜ en cada instrumento para cambiar su estado. WeakSet no previene la recolección de basura.</p>
+      <div id="weakset-container"></div>
+    </section>
+
+    <!-- 6. WEAKMAP — Caché -->
+    <section class="card">
+      <h2 class="section-title">
+        ⚡ Caché de Estadísticas
+        <span class="badge-struct badge-weak">WeakMap</span>
+        <span class="badge-struct badge-sym">Symbol (ES2023)</span>
+      </h2>
+      <p class="section-note">Las estadísticas se calculan una vez y se guardan en el WeakMap. Si se invalida el caché, se recalculan en el próximo acceso.</p>
+      <div style="margin-bottom:.8rem">
+        <button id="btn-invalidate-cache" class="btn btn-secondary">🗑️ Invalidar todo el caché (WeakMap.delete)</button>
+      </div>
+      <div id="cache-table"></div>
+    </section>
+
+    <!-- 7. LOG DE OPERACIONES (Map como historial) -->
+    <section class="card">
+      <h2 class="section-title">
+        📋 Historial de Operaciones
+        <span class="badge-struct">Map&lt;id, operación&gt;</span>
+      </h2>
+      <div id="operation-log" class="operation-log"></div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

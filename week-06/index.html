@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎸 Armonía Music Store — Validador de Formularios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-brand">
+      <span class="logo">🎸</span>
+      <div>
+        <h1 class="brand-name">Armonía Music Store</h1>
+        <p class="brand-sub">Validador de Formularios · Strings & RegExp ES2023 · Semana 6</p>
+      </div>
+    </div>
+    <button id="btn-theme" class="btn-icon" aria-label="Cambiar tema">🌙</button>
+  </header>
+
+  <main class="container">
+
+    <!-- FORMULARIO PRINCIPAL -->
+    <section class="card">
+      <h2 class="section-title">📋 Registro de Instrumento en Catálogo</h2>
+      <p class="form-subtitle">Completa todos los campos. La validación ocurre en tiempo real.</p>
+
+      <form id="register-form" novalidate>
+
+        <!-- ── SECCIÓN: Datos del responsable ── -->
+        <div class="form-section">
+          <h3 class="form-section-title">👤 Datos del Responsable</h3>
+          <div class="form-grid">
+
+            <!-- Nombre -->
+            <div class="form-group">
+              <label for="name">Nombre completo *</label>
+              <input
+                type="text"
+                id="name"
+                placeholder="ej: Juan García López"
+                autocomplete="name"
+                aria-label="Nombre completo del responsable"
+                aria-describedby="name-msg"
+                maxlength="50"
+              />
+              <span class="field-msg" id="name-msg" aria-live="polite"></span>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input
+                type="email"
+                id="email"
+                placeholder="ej: juan@armonia.com"
+                autocomplete="email"
+                aria-label="Correo electrónico"
+                aria-describedby="email-msg"
+              />
+              <span class="field-msg" id="email-msg" aria-live="polite"></span>
+            </div>
+
+            <!-- Teléfono -->
+            <div class="form-group">
+              <label for="phone">Teléfono *</label>
+              <input
+                type="tel"
+                id="phone"
+                placeholder="ej: 300 123 4567"
+                autocomplete="tel"
+                aria-label="Número de teléfono colombiano"
+                aria-describedby="phone-msg"
+              />
+              <span class="field-msg" id="phone-msg" aria-live="polite"></span>
+            </div>
+
+            <!-- Fecha de nacimiento -->
+            <div class="form-group">
+              <label for="birthdate">Fecha de nacimiento * <small>(DD/MM/YYYY)</small></label>
+              <input
+                type="text"
+                id="birthdate"
+                placeholder="ej: 15/03/1990"
+                maxlength="10"
+                aria-label="Fecha de nacimiento en formato DD/MM/YYYY"
+                aria-describedby="birthdate-msg"
+              />
+              <span class="field-msg" id="birthdate-msg" aria-live="polite"></span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── SECCIÓN: Seguridad ── -->
+        <div class="form-section">
+          <h3 class="form-section-title">🔐 Seguridad</h3>
+          <div class="form-grid">
+
+            <!-- Contraseña -->
+            <div class="form-group">
+              <label for="password">Contraseña *</label>
+              <div class="input-wrapper">
+                <input
+                  type="password"
+                  id="password"
+                  placeholder="Mín. 8 caracteres"
+                  autocomplete="new-password"
+                  aria-label="Contraseña"
+                  aria-describedby="password-msg"
+                />
+                <button type="button" class="btn-eye" id="btn-eye-pass" aria-label="Mostrar contraseña">👁</button>
+              </div>
+              <!-- Barra de fortaleza -->
+              <div class="strength-container">
+                <div class="strength-track">
+                  <div class="strength-fill" id="strength-bar"></div>
+                </div>
+                <span class="strength-label" id="strength-label"></span>
+              </div>
+              <div class="password-checks" id="password-checks"></div>
+              <span class="field-msg" id="password-msg" aria-live="polite"></span>
+            </div>
+
+            <!-- Confirmar contraseña -->
+            <div class="form-group">
+              <label for="confirm">Confirmar contraseña *</label>
+              <div class="input-wrapper">
+                <input
+                  type="password"
+                  id="confirm"
+                  placeholder="Repite la contraseña"
+                  autocomplete="new-password"
+                  aria-label="Confirmar contraseña"
+                  aria-describedby="confirm-msg"
+                />
+                <button type="button" class="btn-eye" id="btn-eye-confirm" aria-label="Mostrar confirmación">👁</button>
+              </div>
+              <span class="field-msg" id="confirm-msg" aria-live="polite"></span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── SECCIÓN: Datos del instrumento (específicos del dominio) ── -->
+        <div class="form-section">
+          <h3 class="form-section-title">🎸 Datos del Instrumento <span class="domain-badge">Dominio específico</span></h3>
+          <div class="form-grid">
+
+            <!-- Código de instrumento -->
+            <div class="form-group">
+              <label for="instrument-code">
+                Código de instrumento *
+                <span class="hint">Formato: GTR-001, BAJO-042, TIM-001</span>
+              </label>
+              <input
+                type="text"
+                id="instrument-code"
+                placeholder="ej: GTR-001"
+                maxlength="10"
+                aria-label="Código único del instrumento"
+                aria-describedby="instrument-code-msg"
+              />
+              <span class="field-msg" id="instrument-code-msg" aria-live="polite"></span>
+            </div>
+
+            <!-- Precio COP -->
+            <div class="form-group">
+              <label for="price">
+                Precio (COP) *
+                <span class="hint">Mínimo $1.000</span>
+              </label>
+              <div class="input-prefix">
+                <span class="prefix">$</span>
+                <input
+                  type="text"
+                  id="price"
+                  placeholder="ej: 3.500.000"
+                  inputmode="numeric"
+                  aria-label="Precio del instrumento en pesos colombianos"
+                  aria-describedby="price-msg"
+                />
+              </div>
+              <span class="field-msg" id="price-msg" aria-live="polite"></span>
+            </div>
+
+            <!-- Marca -->
+            <div class="form-group">
+              <label for="brand">
+                Marca *
+                <span class="hint">Fabricante del instrumento</span>
+              </label>
+              <input
+                type="text"
+                id="brand"
+                placeholder="ej: Fender, Yamaha, Gibson..."
+                maxlength="30"
+                aria-label="Marca o fabricante del instrumento"
+                aria-describedby="brand-msg"
+              />
+              <span class="field-msg" id="brand-msg" aria-live="polite"></span>
+            </div>
+
+            <!-- URL del instrumento -->
+            <div class="form-group">
+              <label for="url">
+                URL de ficha del instrumento *
+                <span class="hint">Enlace al producto</span>
+              </label>
+              <input
+                type="url"
+                id="url"
+                placeholder="ej: https://www.tienda.com/guitarra-fender"
+                aria-label="URL de la ficha del instrumento"
+                aria-describedby="url-msg"
+              />
+              <span class="field-msg" id="url-msg" aria-live="polite"></span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Estado del formulario -->
+        <div id="form-status" class="form-status hidden" aria-live="assertive"></div>
+
+        <!-- Botón enviar -->
+        <div class="form-actions">
+          <button type="reset" class="btn btn-ghost">🔄 Limpiar</button>
+          <button type="submit" class="btn btn-primary">✅ Registrar Instrumento</button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- DEMO matchAll() con flag /d -->
+    <section class="card">
+      <h2 class="section-title">
+        🔍 Demo: <code>matchAll()</code> con flag <code>/d</code>
+        <span class="badge-method badge-es2022">ES2022</span>
+      </h2>
+      <p class="demo-desc">
+        Extrae todos los emails encontrados en un texto usando <code>matchAll()</code> con el flag <code>/d</code> (hasIndices) para obtener las posiciones exactas de cada coincidencia.
+      </p>
+      <div class="demo-area">
+        <textarea
+          id="text-input"
+          class="demo-textarea"
+          rows="4"
+          placeholder="Pega aquí un texto con emails. Ej: Contacta a ventas@armonia.com o al gerente@tienda.co para más info..."
+          aria-label="Texto para extraer emails"
+        >Vendedor: carlos@armonia.com | Gerente: gerencia@armonia.co | Soporte: soporte.tecnico@gmail.com</textarea>
+        <button id="btn-extract" class="btn btn-secondary">🔍 Extraer emails con matchAll()</button>
+        <div id="extract-output" class="extract-output" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

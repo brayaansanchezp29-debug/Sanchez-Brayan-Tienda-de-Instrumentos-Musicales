@@ -1,0 +1,364 @@
+/* ============================================================
+   🎸 ARMONÍA MUSIC STORE — Estilos
+   Bootcamp JavaScript ES2023 — Semana 1
+   ============================================================ */
+
+/* Variables CSS — Tema Oscuro (por defecto) */
+:root[data-theme="dark"] {
+  --bg-base:       #0b0c14;
+  --bg-card:       #13141f;
+  --bg-card-2:     #1a1b2e;
+  --border:        #2a2b40;
+  --accent:        #f0522d;
+  --accent-soft:   rgba(240, 82, 45, 0.12);
+  --text-primary:  #f0eee8;
+  --text-secondary:#9996b0;
+  --text-muted:    #5c5a72;
+  --green:         #4ade80;
+  --gold:          #f5c842;
+}
+
+/* Variables CSS — Tema Claro */
+:root[data-theme="light"] {
+  --bg-base:       #f5f3ee;
+  --bg-card:       #ffffff;
+  --bg-card-2:     #faf8f5;
+  --border:        #e2ddd6;
+  --accent:        #d94020;
+  --accent-soft:   rgba(217, 64, 32, 0.08);
+  --text-primary:  #1a1814;
+  --text-secondary:#6b6660;
+  --text-muted:    #b0aca6;
+  --green:         #16a34a;
+  --gold:          #b45309;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 2rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-brand { display: flex; align-items: center; gap: 1rem; }
+
+.logo-mark {
+  font-size: 2.4rem;
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.brand-name {
+  font-family: "Syne", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.brand-tagline {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.btn-icon {
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-icon:hover { background: var(--border); }
+
+/* ============================================================
+   CONTAINER Y LAYOUT
+   ============================================================ */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.8rem;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.card-main { border-left: 4px solid var(--accent); }
+
+.card-badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+  margin-bottom: 1.2rem;
+  font-family: "Syne", monospace;
+  letter-spacing: 0.05em;
+}
+
+.card-hero {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.store-logo {
+  font-size: 3.5rem;
+  background: var(--accent-soft);
+  border-radius: 16px;
+  padding: 0.8rem 1rem;
+  flex-shrink: 0;
+}
+
+.store-name {
+  font-family: "Syne", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.store-description {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  max-width: 560px;
+}
+
+.store-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.meta-tag {
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+.card-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+.btn {
+  padding: 0.6rem 1.3rem;
+  border-radius: 10px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.btn-secondary {
+  background: var(--bg-card-2);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--border); }
+
+/* ============================================================
+   SECCIÓN OCULTABLE
+   ============================================================ */
+.hidden { display: none !important; }
+
+.section-title {
+  font-family: "Syne", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   GRILLA DE INSTRUMENTOS
+   ============================================================ */
+.instruments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.instrument-card {
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  transition: border-color 0.2s;
+}
+.instrument-card:hover { border-color: var(--accent); }
+
+.instrument-icon { font-size: 1.8rem; flex-shrink: 0; }
+
+.instrument-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.instrument-category {
+  font-size: 0.7rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.1rem 0.5rem;
+  border-radius: 10px;
+  display: inline-block;
+  margin-bottom: 0.4rem;
+}
+
+.instrument-price {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.instrument-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.4rem;
+}
+
+.instrument-stock { font-size: 0.72rem; color: var(--text-muted); }
+.instrument-stock.out { color: var(--accent); }
+.instrument-rating { font-size: 0.72rem; color: var(--gold); }
+
+/* ============================================================
+   ESTADÍSTICAS
+   ============================================================ */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+.stat-card:hover { border-color: var(--accent); }
+
+.stat-icon { font-size: 1.5rem; }
+.stat-value { font-family: "Syne", sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text-primary); }
+.stat-label { font-size: 0.72rem; color: var(--text-muted); }
+
+/* ============================================================
+   CATEGORÍAS
+   ============================================================ */
+.categories-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.6rem 1rem;
+  transition: border-color 0.2s;
+}
+.category-item:hover { border-color: var(--accent); }
+
+.category-icon { font-size: 1.3rem; }
+.category-name { font-weight: 500; font-size: 0.88rem; }
+.category-count { font-size: 0.75rem; color: var(--text-muted); margin-left: 0.3rem; }
+
+/* ============================================================
+   TOAST NOTIFICATION
+   ============================================================ */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--bg-card);
+  border: 1px solid var(--accent);
+  color: var(--text-primary);
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 999;
+  white-space: nowrap;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+  .header { padding: 1rem; }
+  .card-hero { flex-direction: column; }
+  .store-logo { font-size: 2.5rem; }
+  .brand-name { font-size: 1.1rem; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
